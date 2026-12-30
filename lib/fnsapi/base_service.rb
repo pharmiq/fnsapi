@@ -26,7 +26,13 @@ module Fnsapi
         env_namespace: :soap,
         log: Fnsapi.configuration.log_enabled,
         logger: Fnsapi.configuration.logger
-      }.merge(additional_params)
+      }.merge(ssl_params, additional_params)
+    end
+
+    # Net::HTTP adds the file to the system certificates for this connection only
+    def ssl_params
+      file = Fnsapi.configuration.ssl_ca_cert_file.to_s
+      file.empty? ? {} : { ssl_ca_cert_file: file }
     end
 
     def uri

@@ -10,6 +10,7 @@ module Fnsapi
                   :redis_url,
                   :tmp_file_name,
                   :get_message_timeout,
+                  :ssl_ca_cert_file,
                   :log_enabled,
                   :logger
 
@@ -25,6 +26,8 @@ module Fnsapi
       @fnsapi_master_key = nil
       @fnsapi_user_token = nil
       @get_message_timeout = 60
+      # A CA certificate (PEM file) trusted by this client in addition to the system ones
+      @ssl_ca_cert_file = nil
       @logger = defined?(Rails) ? Rails.logger : Logger.new($stdout)
       @log_enabled = false
     end
