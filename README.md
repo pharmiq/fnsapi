@@ -46,6 +46,7 @@ tmp_file_name = 'fnsapi_tmp_credentials'
 fnsapi_master_key = nil
 fnsapi_user_token = nil
 get_message_timeout = 60
+ssl_ca_cert_file = nil
 log_enabled = false
 logger = Logger.new($stdout)
 ```
@@ -53,6 +54,10 @@ logger = Logger.new($stdout)
 ### get message timeout
 
 FNS provides us an asynchronous API. So, we need to make two requests: first to generate the message, and second to receive it. And there is a timeout on a server side. It's possible to download the message only within around the 60 seconds after request. We use the [exponential backoff algorithm](https://en.wikipedia.org/wiki/Exponential_backoff) with 60 seconds timeout. You can specify the different value but if it is too big, you'll just receive the TimeoutException from FNS backend.
+
+### ssl_ca_cert_file
+
+Path to a PEM file with a CA certificate that is missing from the system store. It is trusted only for the connections of this client, in addition to the system certificates; the certificate and the host name of the server are still verified. With a missing or unreadable file every request fails.
 
 ### log_enabled
 

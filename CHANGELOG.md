@@ -1,5 +1,8 @@
 # Changelog
 
+## [1.2.0]
+- Add ssl_ca_cert_file configuration
+
 ## [1.1.2]
 - Gems and security updates.
 
